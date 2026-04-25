@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fenomenologia do Espírito — Hegel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0705;
+    --bg2: #130f0a;
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --rust: #8b3a2a;
+    --cream: #f0e8d5;
+    --muted: #7a6e60;
+    --text: #e8dcc8;
+    --accent: #4a7c8a;
+    --accent2: #6aabbc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,7,5,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(139,58,42,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(74,124,138,0.06) 0%, transparent 50%);
+  }
+
+  /* Animated spiral */
+  .hero-spiral {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    opacity: 0.07;
+    animation: rotate 80s linear infinite;
+  }
+
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+
+  .btn {
+    padding: 0.9rem 2.5rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 1.5s forwards;
+    opacity: 0;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 50% { opacity: 0.3; } }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  .section-intro {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.3;
+    margin: 0 auto;
+  }
+
+  /* DIALECTIC VISUALIZER */
+  #dialectica {
+    background: var(--bg2);
+    max-width: 100%;
+    padding: 6rem 2rem;
+  }
+
+  #dialectica .inner { max-width: 1200px; margin: 0 auto; }
+
+  .dialectic-engine {
+    margin-top: 3rem;
+  }
+
+  .dialectic-display {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    gap: 0;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  .dialectic-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.5s;
+  }
+
+  .dialectic-box.active {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    box-shadow: 0 0 40px rgba(201,168,76,0.1);
+  }
+
+  .dialectic-box-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .dialectic-box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .dialectic-box-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .dialectic-arrow {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  .dialectic-examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .example-chip {
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+
+  .example-chip:hover, .example-chip.active {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .example-chip-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .example-chip-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* JOURNEY STAGES */
+  #jornada { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .stages-container {
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .stages-nav {
+    display: flex;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    margin-bottom: 3rem;
+    overflow-x: auto;
+  }
+
+  .stage-tab {
+    padding: 1rem 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .stage-tab::before {
+    content: attr(data-number);
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stage-tab:hover::before, .stage-tab.active::before { opacity: 1; }
+
+  .stage-tab:hover { color: var(--cream); }
+
+  .stage-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .stage-panel {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .stage-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .stage-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .stage-content .stage-subtitle {
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .stage-content p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
+  .stage-content .key-insight {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: var(--cream);
+    font-size: 1.1rem;
+  }
+
+  .stage-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage-svg-container {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  /* SENHOR E ESCRAVO */
+  #senhor-escravo {
+    background: var(--bg2);
+    max-width: 100%;
+    padding: 6rem 2rem;
+  }
+
+  #senhor-escravo .inner { max-width: 1200px; margin: 0 auto; }
+
+  .recognition-game {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .character-card {
+    padding: 2.5rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .character-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .character-card:hover::before { opacity: 1; }
+  .character-card:hover { border-color: rgba(201,168,76,0.3); }
+
+  .character-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .character-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .character-role {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .character-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .character-paradox {
+    background: rgba(139,58,42,0.15);
+    border: 1px solid rgba(139,58,42,0.3);
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .reversal-btn {
+    display: block;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    background: none;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .reversal-btn:hover {
+    background: rgba(201,168,76,0.1);
+  }
+
+  .reversal-result {
+    margin-top: 2rem;
+    padding: 2rem;
+    border: 1px solid var(--gold);
+    background: rgba(201,168,76,0.05);
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .reversal-result.visible { display: block; }
+
+  .reversal-result h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  /* QUIZ */
+  #quiz-section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .quiz-container {
+    max-width: 700px;
+    margin: 3rem auto 0;
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-dot {
+    flex: 1;
+    height: 3px;
+    background: rgba(201,168,76,0.2);
+    transition: background 0.5s;
+  }
+
+  .quiz-dot.done { background: var(--gold); }
+
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    line-height: 1.4;
+    min-height: 80px;
+  }
+
+  .quiz-options {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-option {
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: none;
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s;
+    line-height: 1.5;
+  }
+
+  .quiz-option:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); color: var(--cream); }
+
+  .quiz-option.correct { border-color: #4a8a5a; background: rgba(74,138,90,0.1); color: #7acc8a; }
+
+  .quiz-option.wrong { border-color: var(--rust); background: rgba(139,58,42,0.1); color: #cc6a5a; }
+
+  .quiz-feedback {
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--gold);
+    color: var(--muted);
+    font-style: italic;
+    font-size: 1rem;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .quiz-feedback.visible { display: block; }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .quiz-score {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .quiz-result {
+    text-align: center;
+    padding: 3rem;
+    display: none;
+  }
+
+  .quiz-result.visible { display: block; }
+
+  .quiz-result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .quiz-result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .quiz-result-desc {
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+
+  /* TIMELINE */
+  #linha-tempo {
+    background: var(--bg2);
+    max-width: 100%;
+    padding: 6rem 2rem;
+  }
+
+  #linha-tempo .inner { max-width: 1200px; margin: 0 auto; }
+
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+    margin-top: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.3;
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    align-items: start;
+    margin-bottom: 4rem;
+    gap: 1rem;
+    opacity: 0;
+    transition: opacity 0.6s, transform 0.6s;
+    transform: translateY(20px);
+  }
+
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+
+  .timeline-item:nth-child(odd) .tl-content { text-align: right; }
+  .timeline-item:nth-child(odd) .tl-empty { order: 3; }
+  .timeline-item:nth-child(odd) .tl-dot { order: 2; }
+  .timeline-item:nth-child(odd) .tl-content { order: 1; }
+
+  .tl-dot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.5rem;
+  }
+
+  .tl-dot-circle {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .tl-content {
+    padding: 0 1rem;
+  }
+
+  .tl-year {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* QUOTE ROTATOR */
+  .quote-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.04), transparent);
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 0.5;
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--cream);
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    line-height: 1.4;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s;
+  }
+
+  .quote-author {
+    color: var(--muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .quote-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .qdot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    cursor: pointer;
+    transition: background 0.3s;
+    border: none;
+  }
+
+  .qdot.active { background: var(--gold); }
+
+  /* GLOSSARY */
+  #glossario { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .glossary-card {
+    padding: 2rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glossary-card::after {
+    content: '+';
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    color: var(--gold);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+
+  .glossary-card.open::after { transform: rotate(45deg); }
+
+  .glossary-card:hover { border-color: rgba(201,168,76,0.4); }
+
+  .glossary-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .glossary-original {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .glossary-def {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .glossary-card.open .glossary-def { max-height: 300px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  footer .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .stage-panel.active { grid-template-columns: 1fr; }
+    .stage-visual { display: none; }
+    .recognition-game { grid-template-columns: 1fr; }
+    .timeline::before { left: 20px; }
+    .timeline-item { grid-template-columns: 40px 1fr; }
+    .timeline-item:nth-child(odd) .tl-content { text-align: left; order: 2; }
+    .timeline-item:nth-child(odd) .tl-empty { display: none; }
+    .timeline-item .tl-empty { display: none; }
+    .dialectic-display { grid-template-columns: 1fr; }
+    .dialectic-arrow { transform: rotate(90deg); }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Hegel · 1807</span>
+  <ul class="nav-links">
+    <li><a href="#dialectica">Dialética</a></li>
+    <li><a href="#jornada">A Jornada</a></li>
+    <li><a href="#senhor-escravo">Senhor & Escravo</a></li>
+    <li><a href="#quiz-section">Quiz</a></li>
+    <li><a href="#glossario">Glossário</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="max-width:100%; padding-top: 8rem;">
+  <div class="hero-bg"></div>
+  <svg class="hero-spiral" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#c9a84c" stroke-width="0.5">
+      <circle cx="200" cy="200" r="20"/>
+      <circle cx="200" cy="200" r="40"/>
+      <circle cx="200" cy="200" r="70"/>
+      <circle cx="200" cy="200" r="100"/>
+      <circle cx="200" cy="200" r="140"/>
+      <circle cx="200" cy="200" r="180"/>
+      <line x1="200" y1="0" x2="200" y2="400"/>
+      <line x1="0" y1="200" x2="400" y2="200"/>
+      <line x1="60" y1="60" x2="340" y2="340"/>
+      <line x1="340" y1="60" x2="60" y2="340"/>
+    </g>
+  </svg>
+  <p class="hero-eyebrow">Georg Wilhelm Friedrich Hegel · 1807</p>
+  <h1 class="hero-title">Fenomenologia<br>do <em>Espírito</em></h1>
+  <p class="hero-subtitle">A jornada da consciência ao autoconhecimento pleno</p>
+  <p class="hero-desc">
+    Uma das obras mais profundas da filosofia ocidental — a história de como a mente humana desperta, se contradiz, se supera e, finalmente, se reconhece no mundo que ela mesma criou.
+  </p>
+  <div class="hero-cta">
+    <a href="#dialectica" class="btn btn-primary">Explorar a Dialética</a>
+    <a href="#jornada" class="btn btn-outline">A Jornada do Espírito</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>Explorar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DIALECTIC VISUALIZER -->
+<div id="dialectica">
+  <div class="inner">
+    <p class="section-label">Motor do Pensamento</p>
+    <h2 class="section-title">A <em>Dialética</em> Hegeliana</h2>
+    <p class="section-intro">Para Hegel, todo pensamento avança por contradições. Uma tese afirma algo; a antítese nega; a síntese supera e preserva ambas num nível superior. Escolha um exemplo para ver o movimento em ação.</p>
+
+    <div class="dialectic-engine">
+      <div class="dialectic-examples">
+        <div class="example-chip active" onclick="setExample(0)">
+          <div class="example-chip-title">Ser e Nada</div>
+          <div class="example-chip-sub">A origem de tudo</div>
+        </div>
+        <div class="example-chip" onclick="setExample(1)">
+          <div class="example-chip-title">Senhor e Escravo</div>
+          <div class="example-chip-sub">O reconhecimento</div>
+        </div>
+        <div class="example-chip" onclick="setExample(2)">
+          <div class="example-chip-title">Liberdade e Lei</div>
+          <div class="example-chip-sub">O Espírito objetivo</div>
+        </div>
+        <div class="example-chip" onclick="setExample(3)">
+          <div class="example-chip-title">Finito e Infinito</div>
+          <div class="example-chip-sub">O absoluto</div>
+        </div>
+      </div>
+
+      <div class="dialectic-display">
+        <div class="dialectic-box active" id="d-tese">
+          <div class="dialectic-box-label">Tese</div>
+          <div class="dialectic-box-title" id="d-tese-title">Ser Puro</div>
+          <div class="dialectic-box-text" id="d-tese-text">O ser em sua forma mais simples e imediata — a existência sem qualquer determinação ou qualidade específica.</div>
+        </div>
+        <div class="dialectic-arrow">→</div>
+        <div class="dialectic-box" id="d-antitese">
+          <div class="dialectic-box-label">Antítese</div>
+          <div class="dialectic-box-title" id="d-antitese-title">Nada Puro</div>
+          <div class="dialectic-box-text" id="d-antitese-text">O ser puro, sem qualidade alguma, é indistinguível do nada. A ausência total de determinação revela seu próprio vazio.</div>
+        </div>
+        <div class="dialectic-arrow">→</div>
+        <div class="dialectic-box" id="d-sintese">
+          <div class="dialectic-box-label">Síntese (Aufhebung)</div>
+          <div class="dialectic-box-title" id="d-sintese-title">Devir</div>
+          <div class="dialectic-box-text" id="d-sintese-text">O movimento entre ser e nada — o tornar-se. A realidade não é estática: ela é sempre um processo de passagem de um estado a outro.</div>
+        </div>
+      </div>
+
+      <p style="text-align:center; color: var(--muted); font-style: italic; font-size: 0.95rem;">
+        A <strong style="color:var(--gold)">Aufhebung</strong> (superação dialética) simultaneamente nega, preserva e eleva — a contradição não é destruída, mas integrada num nível superior.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- JORNADA STAGES -->
+<section id="jornada">
+  <p class="section-label">Os Grandes Momentos</p>
+  <h2 class="section-title">A <em>Jornada</em> da Consciência</h2>
+  <p class="section-intro">O livro narra a ascensão da consciência pelos grandes estágios do desenvolvimento humano — de uma ingenuidade inicial até o pleno reconhecimento de si mesma no mundo.</p>
+
+  <div class="stages-container">
+    <div class="stages-nav">
+      <button class="stage-tab active" data-number="I" onclick="showStage(0, this)">Consciência</button>
+      <button class="stage-tab" data-number="II" onclick="showStage(1, this)">Autoconsciência</button>
+      <button class="stage-tab" data-number="III" onclick="showStage(2, this)">Razão</button>
+      <button class="stage-tab" data-number="IV" onclick="showStage(3, this)">Espírito</button>
+      <button class="stage-tab" data-number="V" onclick="showStage(4, this)">Religião</button>
+      <button class="stage-tab" data-number="VI" onclick="showStage(5, this)">Saber Absoluto</button>
+    </div>
+
+    <div class="stage-panel active" id="stage-0">
+      <div class="stage-content">
+        <h3>Consciência</h3>
+        <p class="stage-subtitle">A ingenuidade do olhar imediato</p>
+        <p>No primeiro estágio, a consciência acredita que os objetos do mundo existem de forma simples e direta, exatamente como aparecem para ela. "A pedra é pedra. O azul é azul."</p>
+        <p>Mas ao tentar definir qualquer coisa com precisão, percebe que as coisas particulares que tenta apontar sempre escorregam — são universais disfarçados de particulares. A certeza sensível se revela ilusória.</p>
+        <div class="key-insight">"O que é 'este' objeto? Ao dizer 'este', já usei uma palavra universal, que se aplica a tudo e a nada ao mesmo tempo."</div>
+        <p>A consciência passa então do olhar imediato para a percepção, e da percepção para o entendimento — buscando leis e forças por trás dos fenômenos.</p>
+      </div>
+      <div class="stage-visual">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="stage-svg-container">
+          <circle cx="150" cy="150" r="100" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <circle cx="150" cy="150" r="60" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          <circle cx="150" cy="150" r="20" fill="rgba(201,168,76,0.4)"/>
+          <!-- Eye shape -->
+          <ellipse cx="150" cy="150" rx="90" ry="40" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="25" fill="none" stroke="#c9a84c" stroke-width="2"/>
+          <circle cx="150" cy="150" r="10" fill="#c9a84c"/>
+          <!-- rays -->
+          <line x1="150" y1="50" x2="150" y2="30" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          <line x1="150" y1="250" x2="150" y2="270" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          <line x1="50" y1="150" x2="30" y2="150" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          <line x1="250" y1="150" x2="270" y2="150" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          <text x="150" y="290" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-family="'Crimson Pro'" font-style="italic" font-size="14">Certeza Sensível</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stage-panel" id="stage-1">
+      <div class="stage-content">
+        <h3>Autoconsciência</h3>
+        <p class="stage-subtitle">O encontro com o outro</p>
+        <p>A consciência se volta para si mesma. Mas aqui surge o problema fundamental: <strong style="color:var(--cream)">só me reconheço como sujeito através do reconhecimento do outro.</strong></p>
+        <p>O confronto entre dois sujeitos — cada um querendo ser reconhecido — culmina na luta de vida ou morte. Surge daí a relação entre senhor e escravo: um arrisca tudo, o outro recua.</p>
+        <div class="key-insight">"O senhor precisa do escravo para se reconhecer. O escravo, ao trabalhar, transforma o mundo — e se torna verdadeiramente livre."</div>
+        <p>O estoicismo, o ceticismo e a consciência infeliz são outros momentos desse estágio — onde a autoconsciência tenta se libertar do mundo exterior, mas fracassa.</p>
+      </div>
+      <div class="stage-visual">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="stage-svg-container">
+          <circle cx="100" cy="130" r="40" fill="none" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="200" cy="130" r="40" fill="none" stroke="rgba(74,124,138,0.5)" stroke-width="2"/>
+          <!-- intersection -->
+          <path d="M 140 130 Q 150 90 160 130 Q 150 170 140 130" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+          <text x="100" y="134" text-anchor="middle" fill="#c9a84c" font-family="'Playfair Display'" font-size="14">Eu</text>
+          <text x="200" y="134" text-anchor="middle" fill="#6aabbc" font-family="'Playfair Display'" font-size="14">Outro</text>
+          <!-- arrows -->
+          <path d="M 125 110 L 175 110" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <path d="M 175 150 L 125 150" fill="none" stroke="rgba(74,124,138,0.4)" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(201,168,76,0.4)"/>
+            </marker>
+            <marker id="arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(74,124,138,0.4)"/>
+            </marker>
+          </defs>
+          <text x="150" y="200" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-family="'Crimson Pro'" font-style="italic" font-size="13">Reconhecimento mútuo</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stage-panel" id="stage-2">
+      <div class="stage-content">
+        <h3>Razão</h3>
+        <p class="stage-subtitle">Eu sou o mundo, o mundo é eu</p>
+        <p>A razão descobre que não está separada do mundo — ela é o princípio que organiza e dá sentido à realidade. O sujeito começa a se ver no objeto.</p>
+        <p>A razão observante estuda a natureza com a convicção de que encontrará a si mesma lá fora. Depois, a razão ativa tenta realizar seus objetivos no mundo — prazer, lei do coração, virtude.</p>
+        <div class="key-insight">"O que é racional é real; o que é real é racional."</div>
+        <p>Mas cada tentativa de impor a razão ao mundo de fora para dentro fracassa — levando à próxima etapa, onde o espírito reconhece que o mundo já é racional em si mesmo.</p>
+      </div>
+      <div class="stage-visual">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="stage-svg-container">
+          <text x="150" y="60" text-anchor="middle" fill="rgba(201,168,76,0.6)" font-family="'Playfair Display'" font-size="13">SUJEITO</text>
+          <text x="150" y="260" text-anchor="middle" fill="rgba(74,124,138,0.6)" font-family="'Playfair Display'" font-size="13">OBJETO</text>
+          <path d="M 80 80 Q 150 150 220 220" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1" stroke-dasharray="4"/>
+          <path d="M 220 80 Q 150 150 80 220" fill="none" stroke="rgba(74,124,138,0.3)" stroke-width="1" stroke-dasharray="4"/>
+          <!-- central merge symbol -->
+          <circle cx="150" cy="150" r="35" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <text x="150" y="155" text-anchor="middle" fill="#c9a84c" font-family="'Playfair Display'" font-size="20">∞</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stage-panel" id="stage-3">
+      <div class="stage-content">
+        <h3>Espírito</h3>
+        <p class="stage-subtitle">A mente que habita a história</p>
+        <p>O Espírito (Geist) é a dimensão coletiva e histórica da consciência — as instituições, leis, costumes e culturas que a humanidade criou ao longo do tempo.</p>
+        <p>Hegel percorre grandes momentos do Espírito: a pólis grega (unidade harmoniosa), Roma (individualidade legal), o mundo moderno (alienação e reintegração), a Revolução Francesa (liberdade absoluta que degenera em terror).</p>
+        <div class="key-insight">"O Espírito não é algo por trás da história — ele é a história, se desenvolvendo através de nós."</div>
+        <p>A moralidade kantiana e a visão moral de mundo são os últimos estágios antes da religião — o ponto onde o Espírito começa a se ver a si mesmo como Absoluto.</p>
+      </div>
+      <div class="stage-visual">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="stage-svg-container">
+          <!-- spiral of history -->
+          <path d="M150,150 Q190,110 170,80 Q145,50 110,70 Q75,90 80,130 Q85,175 120,195 Q165,220 200,195 Q240,165 235,120 Q225,65 180,45 Q130,20 85,45 Q40,70 35,120" fill="none" stroke="rgba(201,168,76,0.5)" stroke-width="2"/>
+          <circle cx="150" cy="150" r="8" fill="rgba(201,168,76,0.6)"/>
+          <text x="150" y="290" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-family="'Crimson Pro'" font-style="italic" font-size="13">Espiral histórica</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stage-panel" id="stage-4">
+      <div class="stage-content">
+        <h3>Religião</h3>
+        <p class="stage-subtitle">O Absoluto em forma de imagem</p>
+        <p>Na religião, o Espírito toma consciência do Absoluto — mas ainda de forma representativa, em imagens e narrativas, não em conceitos puros.</p>
+        <p>Hegel percorre a religião natural (natureza como divino), a religião da arte (Grécia antiga), e a religião revelada (Cristianismo) — onde o divino se torna humano no Cristo, mostrando que o finito e o infinito são um só.</p>
+        <div class="key-insight">"O Deus cristão que morre e ressurge é a representação imagética da própria dialética: a negação que se supera."</div>
+        <p>Mas a religião ainda separa sujeito e objeto — o humano e o divino. O passo final é dissolver essa separação no conceito puro.</p>
+      </div>
+      <div class="stage-visual">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="stage-svg-container">
+          <polygon points="150,40 260,240 40,240" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <polygon points="150,260 40,60 260,60" fill="none" stroke="rgba(74,124,138,0.3)" stroke-width="1"/>
+          <circle cx="150" cy="150" r="30" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <text x="150" y="155" text-anchor="middle" fill="#c9a84c" font-family="'Playfair Display'" font-size="18">✦</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stage-panel" id="stage-5">
+      <div class="stage-content">
+        <h3>Saber Absoluto</h3>
+        <p class="stage-subtitle">O fim da jornada</p>
+        <p>O Saber Absoluto não é uma enciclopédia completa do conhecimento. É o momento em que a consciência percebe que <strong style="color:var(--cream)">sempre foi ela mesma o sujeito e o objeto</strong> — que não há separação entre quem conhece e o que é conhecido.</p>
+        <p>O Espírito se reconhece no mundo que criou. A história, as culturas, as instituições, as ciências — tudo isso é o Espírito se desenvolvendo e se compreendendo.</p>
+        <div class="key-insight">"O verdadeiro é o todo. Mas o todo só é o resultado com o seu desenvolvimento. A natureza do Absoluto é ser resultado."</div>
+        <p>Com isso, a Fenomenologia se encerra e abre caminho para a Lógica — onde o Espírito começa a se pensar em conceitos puros, sem o véu da experiência.</p>
+      </div>
+      <div class="stage-visual">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="stage-svg-container">
+          <!-- Ouroboros-like complete circle -->
+          <circle cx="150" cy="150" r="90" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          <circle cx="150" cy="150" r="65" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="40" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="2"/>
+          <circle cx="150" cy="150" r="15" fill="rgba(201,168,76,0.8)"/>
+          <!-- snake eating tail hint -->
+          <path d="M 150 60 A 90 90 0 1 1 149 60" fill="none" stroke="#c9a84c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="150" cy="60" r="5" fill="#c9a84c"/>
+          <text x="150" y="270" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-family="'Crimson Pro'" font-style="italic" font-size="13">O círculo que retorna a si</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SENHOR E ESCRAVO -->
+<div id="senhor-escravo">
+  <div class="inner">
+    <p class="section-label">O Nó Central</p>
+    <h2 class="section-title">Senhor <em>&</em> Escravo</h2>
+    <p class="section-intro">A dialética do reconhecimento é o coração da Fenomenologia — e uma das análises mais influentes de toda a filosofia ocidental, reverberando em Marx, Sartre, Fanon e Simone de Beauvoir.</p>
+
+    <div class="recognition-game">
+      <div class="character-card">
+        <div class="character-icon">👑</div>
+        <div class="character-name">O Senhor</div>
+        <div class="character-role">Domínio · Reconhecimento · Ócio</div>
+        <p class="character-desc">
+          O senhor arriscou a vida no confronto original — e por isso domina. Ele não trabalha; o escravo trabalha para ele. Parece ter alcançado a liberdade: não depende das coisas, consome e frui.
+        </p>
+        <div class="character-paradox">
+          ⚠ Paradoxo: O reconhecimento que recebe vem de um escravo — um ser que ele considera inferior. Ser reconhecido por um escravo não vale nada.
+        </div>
+      </div>
+
+      <div class="character-card">
+        <div class="character-icon">⛓️</div>
+        <div class="character-name">O Escravo</div>
+        <div class="character-role">Submissão · Trabalho · Transformação</div>
+        <p class="character-desc">
+          O escravo recuou diante da morte, escolheu a vida. Parece derrotado. Mas ao trabalhar — ao transformar a natureza — ele imprime sua marca no mundo. Aprende a conter seus desejos, desenvolve habilidades.
+        </p>
+        <div class="character-paradox">
+          ✨ Inversão: No trabalho, o escravo encontra a si mesmo no objeto criado. É ele quem, aos poucos, se torna verdadeiramente livre — enquanto o senhor entra em decadência.
+        </div>
+      </div>
+    </div>
+
+    <button class="reversal-btn" onclick="showReversal()">
+      ⟳ Revelar a Grande Inversão Dialética
+    </button>
+
+    <div class="reversal-result" id="reversal-result">
+      <h4>A Inversão Completa</h4>
+      <p style="color:var(--muted); line-height:1.7;">
+        O senhor depende do escravo para ser reconhecido e para sobreviver — mas o escravo que reconhece não tem valor a seus olhos. A consciência do senhor fica <em style="color:var(--cream)">presa</em>, incapaz de se desenvolver.
+      </p>
+      <br>
+      <p style="color:var(--muted); line-height:1.7;">
+        O escravo, por sua vez, ao trabalhar, vai se transformando. O trabalho é a negação do desejo imediato — e essa negação é o princípio da liberdade. Ele aprende a agir sobre o mundo, a reconhecer a si mesmo no que produz.
+      </p>
+      <br>
+      <p style="color:var(--cream); line-height:1.7; font-style: italic;">
+        "A consciência servil, através do trabalho, vai se libertar — porque encontra a si mesma no objeto transformado. É ela, não o senhor, que carrega o futuro do Espírito."
+      </p>
+      <br>
+      <p style="color:var(--muted); font-size:0.9rem;">
+        Esta análise inspirou diretamente Marx (o trabalho como alienação), Sartre (o olhar do outro), e movimentos de libertação colonial do século XX.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTES -->
+<div class="quote-section">
+  <div class="quote-bg"></div>
+  <span class="quote-mark">"</span>
+  <p class="quote-text" id="quote-text">"O verdadeiro é o todo. Mas o todo só é o resultado junto com o seu desenvolvimento."</p>
+  <p class="quote-author">— Georg Wilhelm Friedrich Hegel</p>
+  <div class="quote-dots">
+    <button class="qdot active" onclick="setQuote(0)"></button>
+    <button class="qdot" onclick="setQuote(1)"></button>
+    <button class="qdot" onclick="setQuote(2)"></button>
+    <button class="qdot" onclick="setQuote(3)"></button>
+    <button class="qdot" onclick="setQuote(4)"></button>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div id="linha-tempo">
+  <div class="inner">
+    <p class="section-label">Contexto Histórico</p>
+    <h2 class="section-title">Hegel <em>&</em> Seu Tempo</h2>
+    <p class="section-intro">A Fenomenologia não surgiu no vácuo — ela é ela mesma uma resposta às grandes transformações do mundo ocidental.</p>
+
+    <div class="timeline">
+      <div class="timeline-item" data-delay="0">
+        <div class="tl-content">
+          <div class="tl-year">1770</div>
+          <div class="tl-title">Nascimento de Hegel</div>
+          <div class="tl-desc">Georg Wilhelm Friedrich Hegel nasce em Stuttgart, no Sacro Império Romano-Germânico. Estudará no Stift de Tübingen, ao lado de Schelling e Hölderlin.</div>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-circle"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="timeline-item" data-delay="100">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"><div class="tl-dot-circle"></div></div>
+        <div class="tl-content">
+          <div class="tl-year">1781</div>
+          <div class="tl-title">Kant publica a Crítica da Razão Pura</div>
+          <div class="tl-desc">A revolução kantiana estabelece os limites do conhecimento humano. Hegel vai além — para ele, os limites de Kant são o ponto de partida, não o fim.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-delay="200">
+        <div class="tl-content">
+          <div class="tl-year">1789</div>
+          <div class="tl-title">Revolução Francesa</div>
+          <div class="tl-desc">O jovem Hegel planta uma árvore da liberdade em celebração. A Revolução Francesa percorre toda a Fenomenologia como símbolo da liberdade absoluta — e do terror que ela pode gerar.</div>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-circle"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="timeline-item" data-delay="300">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"><div class="tl-dot-circle"></div></div>
+        <div class="tl-content">
+          <div class="tl-year">1806</div>
+          <div class="tl-title">Napoleão entra em Jena</div>
+          <div class="tl-desc">Hegel termina a Fenomenologia em Jena no dia anterior à batalha. Ao ver Napoleão passar a cavalo, escreve: "Vi o Espírito do Mundo a cavalo."</div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-delay="400">
+        <div class="tl-content">
+          <div class="tl-year">1807</div>
+          <div class="tl-title">Publicação da Fenomenologia</div>
+          <div class="tl-desc">A obra é publicada com dificuldades enormes. O manuscrito foi entregue ao editor de forma fragmentada enquanto Napoleão devastava a Prússia.</div>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-circle"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="timeline-item" data-delay="500">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"><div class="tl-dot-circle"></div></div>
+        <div class="tl-content">
+          <div class="tl-year">Séc. XIX–XX</div>
+          <div class="tl-title">O Legado</div>
+          <div class="tl-desc">Marx inverte a dialética de Hegel (materialismo histórico). Kierkegaard reage contra ela. Sartre, Fanon, Beauvoir e a teoria crítica são todos filhos da Fenomenologia.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<section id="quiz-section">
+  <p class="section-label">Teste seu Conhecimento</p>
+  <h2 class="section-title">O <em>Quiz</em> Hegeliano</h2>
+  <p class="section-intro">Sete questões para verificar se o seu Espírito absorveu o percurso da consciência.</p>
+
+  <div class="quiz-container">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div id="quiz-area">
+      <div class="quiz-question" id="quiz-q"></div>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-score" id="quiz-score-display">Pergunta 1 de 7</span>
+        <button class="btn btn-primary" id="quiz-next" onclick="nextQuestion()" style="display:none;">Próxima →</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quiz-result">
+      <div class="quiz-result-score" id="result-score"></div>
+      <div class="quiz-result-title" id="result-title"></div>
+      <p class="quiz-result-desc" id="result-desc"></p>
+      <button class="btn btn-outline" onclick="restartQuiz()">Recomeçar a Jornada</button>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARIO -->
+<section id="glossario">
+  <p class="section-label">Vocabulário Essencial</p>
+  <h2 class="section-title">O <em>Glossário</em> Hegeliano</h2>
+  <p class="section-intro">Os termos-chave que Hegel criou ou ressignificou — clique em cada um para ver a definição.</p>
+
+  <div class="glossary-grid" id="glossary-grid"></div>
+</section>
+
+<footer>
+  <p class="footer-title">Fenomenologia do Espírito</p>
+  <p>Georg Wilhelm Friedrich Hegel · 1807</p>
+  <br>
+  <p style="font-size:0.8rem; opacity:0.5;">"O Espírito que se conhece a si mesmo é o saber absoluto."</p>
+</footer>
+
+<script>
+// ===== DIALÉTICA =====
+const examples = [
+  {
+    tese: { title: "Ser Puro", text: "O ser em sua forma mais simples e imediata — a existência sem qualquer determinação ou qualidade específica." },
+    antitese: { title: "Nada Puro", text: "O ser puro, sem qualidade alguma, é indistinguível do nada. A ausência total de determinação revela seu próprio vazio." },
+    sintese: { title: "Devir", text: "O movimento entre ser e nada — o tornar-se. A realidade não é estática: ela é sempre um processo de passagem de um estado a outro." }
+  },
+  {
+    tese: { title: "O Senhor", text: "Aquele que arriscou a vida e domina. Parece livre: não trabalha, apenas consome e é reconhecido pelo escravo." },
+    antitese: { title: "O Escravo", text: "Aquele que recuou e trabalha. Parece subordinado. Mas através do trabalho transforma o mundo e a si mesmo." },
+    sintese: { title: "Reconhecimento Livre", text: "O verdadeiro reconhecimento exige sujeitos iguais e livres. Senhor e escravo precisam superar essa relação para alcançar a liberdade real." }
+  },
+  {
+    tese: { title: "Liberdade Abstrata", text: "A Revolução Francesa proclama a liberdade absoluta — o indivíduo livre de toda determinação e instituição." },
+    antitese: { title: "O Terror", text: "A liberdade absoluta sem conteúdo destrói tudo — inclusive a si mesma. A guilhotina é a lógica da liberdade vazia." },
+    sintese: { title: "A Lei Ética", text: "A liberdade verdadeira não é ausência de limites, mas autorrealização dentro de instituições racionais — família, sociedade civil, Estado." }
+  },
+  {
+    tese: { title: "O Finito", text: "Cada coisa particular, limitada, que existe no mundo. O homem individual, os objetos concretos, os momentos históricos." },
+    antitese: { title: "O Infinito", text: "O que transcende todo limite. O absoluto que não tem fronteiras. Parece oposto ao finito — além dele." },
+    sintese: { title: "O Verdadeiro Infinito", text: "O infinito não é o oposto do finito, mas o todo que inclui e supera a si mesmo. O finito é um momento do próprio infinito." }
+  }
+];
+
+let currentExample = 0;
+
+function setExample(i) {
+  document.querySelectorAll('.example-chip').forEach((c, idx) => c.classList.toggle('active', idx === i));
+  const ex = examples[i];
+  const tese = document.getElementById('d-tese');
+  const anti = document.getElementById('d-antitese');
+  const sint = document.getElementById('d-sintese');
+  
+  [tese, anti, sint].forEach(el => el.classList.remove('active'));
+  
+  document.getElementById('d-tese-title').textContent = ex.tese.title;
+  document.getElementById('d-tese-text').textContent = ex.tese.text;
+  document.getElementById('d-antitese-title').textContent = ex.antitese.title;
+  document.getElementById('d-antitese-text').textContent = ex.antitese.text;
+  document.getElementById('d-sintese-title').textContent = ex.sintese.title;
+  document.getElementById('d-sintese-text').textContent = ex.sintese.text;
+
+  setTimeout(() => tese.classList.add('active'), 100);
+  setTimeout(() => anti.classList.add('active'), 400);
+  setTimeout(() => sint.classList.add('active'), 700);
+  currentExample = i;
+}
+
+// Animate on load
+setTimeout(() => setExample(0), 500);
+
+// ===== STAGES =====
+function showStage(i, btn) {
+  document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.stage-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('stage-' + i).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== SENHOR & ESCRAVO =====
+function showReversal() {
+  const el = document.getElementById('reversal-result');
+  el.classList.toggle('visible');
+}
+
+// ===== QUOTES =====
+const quotes = [
+  '"O verdadeiro é o todo. Mas o todo só é o resultado junto com o seu desenvolvimento."',
+  '"O que é racional é real; e o que é real é racional."',
+  '"A coruja de Minerva só alça voo ao entardecer." — o pensamento só compreende o que já aconteceu.',
+  '"A morte é o que há de mais terrível, e manter firme o que está morto exige a maior força."',
+  '"O espírito é esse poder — não como o positivo que desvia os olhos do negativo, mas como o que olha o negativo de frente e permanece junto dele."'
+];
+
+let currentQuote = 0;
+let quoteInterval;
+
+function setQuote(i) {
+  const el = document.getElementById('quote-text');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = quotes[i];
+    el.style.opacity = 1;
+  }, 300);
+  document.querySelectorAll('.qdot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+  currentQuote = i;
+}
+
+function autoQuote() {
+  setQuote((currentQuote + 1) % quotes.length);
+}
+
+quoteInterval = setInterval(autoQuote, 5000);
+
+// ===== TIMELINE SCROLL ANIMATION =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = parseInt(entry.target.dataset.delay || 0);
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.timeline-item').forEach(item => observer.observe(item));
+
+// ===== QUIZ =====
+const quizData = [
+  {
+    q: "O que Hegel chama de 'Aufhebung'?",
+    opts: ["A destruição completa de uma ideia anterior", "A superação que simultaneamente nega, preserva e eleva", "O silêncio contemplativo diante do Absoluto", "A renúncia ao mundo sensível"],
+    correct: 1,
+    feedback: "A Aufhebung é o movimento dialético central em Hegel: superar não é simplesmente destruir, mas elevar a um nível superior mantendo o que havia de verdadeiro no estágio anterior."
+  },
+  {
+    q: "Por que o Senhor está preso em sua própria dominação?",
+    opts: ["Porque o escravo pode se rebelar a qualquer momento", "Porque o reconhecimento vem de alguém que ele considera inferior, sem valor", "Porque o trabalho lhe foi negado e ele perdeu habilidades", "Porque Hegel acredita na igualdade natural dos homens"],
+    correct: 1,
+    feedback: "Para Hegel, ser reconhecido por um escravo — um ser considerado inferior — não satisfaz o desejo de reconhecimento do senhor. Sua consciência fica estagnada, incapaz de se desenvolver."
+  },
+  {
+    q: "O que é a 'Certeza Sensível' para Hegel?",
+    opts: ["A certeza de que os sentidos nunca nos enganam", "A crença ingênua de que as coisas são exatamente como aparecem, antes de qualquer reflexão", "A convicção científica baseada em observação empírica", "O estado de meditação contemplativa"],
+    correct: 1,
+    feedback: "A Certeza Sensível é o primeiro estágio da consciência — a crença imediata e irrefletida de que os objetos são simples e diretos. Hegel mostra que essa certeza imediata já contém contradições internas."
+  },
+  {
+    q: "Quando Hegel avista Napoleão em Jena, o que ele escreve?",
+    opts: ["'Vi o inimigo do Espírito alemão a cavalo'", "'Vi o Espírito do Mundo a cavalo'", "'Vi o fim da filosofia a cavalo'", "'Vi a Revolução encarnada a cavalo'"],
+    correct: 1,
+    feedback: "Em carta de 1806, Hegel descreve Napoleão como 'a alma do mundo a cavalo' — o Espírito universal encarnado num indivíduo que estava transformando toda a ordem europeia."
+  },
+  {
+    q: "O que distingue o 'Saber Absoluto' de uma enciclopédia completa do conhecimento?",
+    opts: ["O Saber Absoluto inclui o conhecimento divino, inacessível ao humano", "É o reconhecimento de que sujeito e objeto são o mesmo — não há separação entre quem conhece e o que é conhecido", "É simplesmente a soma de todos os saberes históricos acumulados", "É um estado de ignorância plena, como em Sócrates"],
+    correct: 1,
+    feedback: "O Saber Absoluto não é uma lista completa de fatos. É o ponto em que a consciência percebe que sempre foi ela mesma tanto o sujeito quanto o objeto do conhecimento — a separação entre mente e mundo se dissolve."
+  },
+  {
+    q: "Como Marx se relaciona com a dialética hegeliana?",
+    opts: ["Marx rejeita inteiramente a dialética por considerá-la idealismo inútil", "Marx 'inverte' Hegel: mantém a dialética, mas funda-a na matéria e nas relações econômicas, não no Espírito", "Marx acredita que Hegel chegou às mesmas conclusões por caminhos diferentes", "Marx aprimora a dialética hegeliana sem alterações fundamentais"],
+    correct: 1,
+    feedback: "Marx disse que encontrou Hegel 'de cabeça para baixo' e precisou 'virá-lo de pé'. A dialética marxista mantém a estrutura hegeliana, mas substitui o Espírito pela matéria e as lutas de classes como motor da história."
+  },
+  {
+    q: "Qual é a frase que melhor resume a estrutura da Fenomenologia?",
+    opts: ["'Penso, logo existo'", "'O verdadeiro é o todo'", "'Deus está morto'", "'Só sei que nada sei'"],
+    correct: 1,
+    feedback: "'O verdadeiro é o todo' significa que nenhum momento isolado — nenhuma tese, nenhum estágio — contém a verdade completa. A verdade só se revela no processo completo de desenvolvimento do Espírito."
+  }
+];
+
+let qIndex = 0, score = 0, answered = false;
+
+function buildQuiz() {
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = quizData.map((_, i) => `<div class="quiz-dot" id="qd-${i}"></div>`).join('');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  document.getElementById('quiz-next').style.display = 'none';
+  document.getElementById('quiz-feedback').classList.remove('visible');
+  document.getElementById('quiz-score-display').textContent = `Pergunta ${qIndex + 1} de ${quizData.length}`;
+
+  const q = quizData[qIndex];
+  document.getElementById('quiz-q').textContent = q.q;
+  const opts = document.getElementById('quiz-opts');
+  opts.innerHTML = q.opts.map((o, i) => 
+    `<button class="quiz-option" onclick="answer(${i})">${o}</button>`
+  ).join('');
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[qIndex];
+  const btns = document.querySelectorAll('.quiz-option');
+  btns.forEach((b, idx) => {
+    if (idx === q.correct) b.classList.add('correct');
+    else if (idx === i && i !== q.correct) b.classList.add('wrong');
+    b.disabled = true;
+  });
+  if (i === q.correct) score++;
+  const fb = document.getElementById('quiz-feedback');
+  fb.textContent = q.feedback;
+  fb.classList.add('visible');
+  document.getElementById('qd-' + qIndex).classList.add('done');
+  document.getElementById('quiz-next').style.display = 'inline-block';
+  if (qIndex === quizData.length - 1) {
+    document.getElementById('quiz-next').textContent = 'Ver Resultado ✦';
+  }
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= quizData.length) {
+    showResult();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  const res = document.getElementById('quiz-result');
+  res.classList.add('visible');
+  const pct = Math.round((score / quizData.length) * 100);
+  document.getElementById('result-score').textContent = score + '/' + quizData.length;
+  
+  let title, desc;
+  if (score === quizData.length) {
+    title = "Saber Absoluto Alcançado";
+    desc = "Extraordinário. Sua consciência percorreu todos os estágios com maestria. O Espírito se reconhece em você.";
+  } else if (score >= 5) {
+    title = "Consciência em Ascensão";
+    desc = "Muito bem. Você compreende os movimentos essenciais da dialética. Ainda há estágios a percorrer — mas o Espírito está a caminho.";
+  } else if (score >= 3) {
+    title = "Autoconsciência Desperta";
+    desc = "Você iniciou a jornada. Explore os estágios novamente — a verdade hegeliana revela-se no retorno, não apenas no avanço.";
+  } else {
+    title = "Certeza Sensível";
+    desc = "Você está no primeiro estágio — o olhar imediato. Releia, explore os estágios interativos e tente novamente. Todo grande percurso começa aqui.";
+  }
+  
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-desc').textContent = desc;
+}
+
+function restartQuiz() {
+  qIndex = 0; score = 0;
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('quiz-result').classList.remove('visible');
+  buildQuiz();
+}
+
+buildQuiz();
+
+// ===== GLOSSARY =====
+const terms = [
+  { term: "Aufhebung", original: "alemão · superação dialética", def: "O movimento central da dialética hegeliana: superar algo de um modo que simultaneamente o nega, o preserva e o eleva a um nível superior. Não há tradução perfeita — 'superação', 'sublação' e 'suprassunção' são tentativas." },
+  { term: "Geist", original: "alemão · Espírito / Mente", def: "O conceito mais fundamental de Hegel. Não é apenas 'espírito' no sentido religioso nem apenas 'mente' no sentido psicológico. É a razão viva que se manifesta na história, nas culturas, nas instituições e, finalmente, em si mesma." },
+  { term: "Fenomenologia", original: "grego · aparição / manifestação", def: "O estudo dos fenômenos — de como as coisas aparecem à consciência. Para Hegel, a fenomenologia não é apenas descritiva: é o processo pelo qual o Espírito se desenvolve através de suas próprias aparições." },
+  { term: "Dialética", original: "grego · arte do diálogo", def: "O método hegeliano de pensar: toda realidade se desenvolve através de contradições que se superam. Uma tese encontra sua antítese; a tensão entre ambas gera uma síntese que as eleva a um nível superior." },
+  { term: "Sittlichkeit", original: "alemão · eticidade", def: "A moralidade concreta, inscrita nas instituições reais — família, sociedade civil, Estado. Hegel a opõe à 'Moralität' (moralidade abstrata kantiana), que ele considera vazia por não ter conteúdo histórico e social." },
+  { term: "Entfremdung", original: "alemão · alienação", def: "O processo pelo qual o Espírito se torna estranho a si mesmo — projeta sua essência no mundo como algo externo e hostil. A história é, em parte, o processo de superar essa alienação e reconhecer-se no que foi criado." },
+  { term: "Aufklärung", original: "alemão · iluminismo", def: "O Iluminismo, que Hegel analisa criticamente na Fenomenologia. Ele reconhece seus avanços, mas critica sua fé pura na razão abstrata — que, levada ao extremo, culmina no Terror da Revolução Francesa." },
+  { term: "An sich / Für sich", original: "alemão · em si / para si", def: "'Em si' designa o que algo é em potencial, antes de se realizar. 'Para si' é o que existe conscientemente para si mesmo, de forma refletida. O desenvolvimento hegeliano vai do 'em si' ao 'para si' — do potencial à autoconsciência." },
+  { term: "Unhappy Consciousness", original: "Consciência Infeliz", def: "Um estágio da autoconsciência onde o sujeito se divide entre o finito (o mundo) e o infinito (o divino), sem conseguir reconciliar os dois. Para Hegel, é uma figura histórica que aparece no ascetismo medieval." }
+];
+
+const grid = document.getElementById('glossary-grid');
+grid.innerHTML = terms.map(t => `
+  <div class="glossary-card" onclick="this.classList.toggle('open')">
+    <div class="glossary-term">${t.term}</div>
+    <div class="glossary-original">${t.original}</div>
+    <div class="glossary-def">${t.def}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
